@@ -6,7 +6,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = require("express");
 const jsonwebtoken_1 = __importDefault(require("jsonwebtoken"));
 const bcryptjs_1 = __importDefault(require("bcryptjs"));
-const auth_js_1 = require("../schemas/auth.js");
+const auth_1 = require("../schemas/auth");
 const router = (0, express_1.Router)();
 const user = {
     id: "u_1",
@@ -14,7 +14,7 @@ const user = {
     passwordHash: bcryptjs_1.default.hashSync("password123", 8)
 };
 router.post("/login", (req, res) => {
-    const parse = auth_js_1.AuthSchema.safeParse(req.body);
+    const parse = auth_1.AuthSchema.safeParse(req.body);
     if (!parse.success) {
         return res.status(400).json({ error: "invalid" });
     }

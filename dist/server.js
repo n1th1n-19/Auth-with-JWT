@@ -39,7 +39,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const express_1 = __importDefault(require("express"));
 const cors_1 = __importDefault(require("cors"));
 const dotenv = __importStar(require("dotenv"));
-const auth_js_1 = __importDefault(require("./routes/auth.js"));
+const auth_1 = __importDefault(require("./routes/auth"));
 dotenv.config();
 const app = (0, express_1.default)();
 const healthCheck = {
@@ -53,7 +53,7 @@ app.get("/api/health", (_req, res) => {
     res.json(healthCheck);
 });
 // Auth endpoints
-app.use("/api/auth", auth_js_1.default);
+app.use("/api/auth", auth_1.default);
 const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
     console.log(`API listening on http://localhost:${PORT}`);
