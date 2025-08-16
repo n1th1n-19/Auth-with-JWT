@@ -1,7 +1,7 @@
 import { Router } from "express";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcryptjs";
-import { AuthSchema } from "../schemas/auth";
+import { AuthSchema } from "../schemas/auth.js";
 
 const router = Router();
 
