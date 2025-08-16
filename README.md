@@ -91,11 +91,38 @@ src/
 
 ### Render
 
-This project is configured for deployment on Render using the included `render.yaml` file.
+This project is fully configured for deployment on Render with multiple deployment options:
 
+#### Option 1: Using render.yaml (Recommended)
 1. Push your code to GitHub
-2. Connect your GitHub repository to Render
-3. Set the `JWT_SECRET` environment variable in Render dashboard
-4. Deploy automatically
+2. Go to [Render Dashboard](https://dashboard.render.com)
+3. Click "New +" → "Blueprint"
+4. Connect your GitHub repository
+5. Render will automatically detect the `render.yaml` file
+6. Set the `JWT_SECRET` environment variable
+7. Deploy
 
-The app will build and start automatically using the production scripts.
+#### Option 2: Manual Web Service
+1. Push your code to GitHub
+2. Go to [Render Dashboard](https://dashboard.render.com)
+3. Click "New +" → "Web Service"
+4. Connect your GitHub repository
+5. Configure:
+   - **Build Command**: `npm install && npm run build`
+   - **Start Command**: `npm start`
+   - **Environment Variables**: Add `JWT_SECRET`
+6. Deploy
+
+#### Required Environment Variables
+- `JWT_SECRET` - Secret key for JWT token signing (required)
+- `PORT` - Automatically set by Render (10000)
+- `NODE_ENV` - Automatically set to "production"
+
+#### Deployment Features
+- ✅ Automatic TypeScript compilation
+- ✅ Health check endpoint (`/api/health`)
+- ✅ Production-optimized build
+- ✅ Environment variable support
+- ✅ Error handling and logging
+
+Your deployed API will be available at: `https://your-service-name.onrender.com`
