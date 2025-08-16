@@ -1,7 +1,6 @@
 {
   "compilerOptions": {
     "target": "ES2020",
-    "module": "commonjs",
     "moduleResolution": "node",
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
@@ -14,9 +13,9 @@
     "declaration": true,
     "sourceMap": true
   },
-  "include": [
-    "src/**/*"
-  ],
+  // "include": [
+  //   "src/"
+  // ],
   "exclude": [
     "node_modules",
     "dist"
