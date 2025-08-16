@@ -6,7 +6,7 @@ dotenv.config();
 const app = express();
 const healthCheck = {
     status: 200,
-    message: "OK"
+    message: "OK",
 };
 app.use(cors());
 app.use(express.json());
@@ -16,8 +16,8 @@ app.get("/api/health", (_req, res) => {
 });
 // Auth endpoints
 app.use("/api/auth", authRoute);
-const PORT = process.env.PORT || 4000;
+const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-    console.log(`API listening on http://localhost:${PORT}`);
+    console.log(`listening on http://localhost:${PORT}`);
 });
 //# sourceMappingURL=server.js.map
