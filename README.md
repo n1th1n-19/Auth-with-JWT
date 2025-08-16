@@ -42,6 +42,8 @@ PORT=4000
 ## Scripts
 
 - `npm run dev` - Start development server with hot reload
+- `npm run build` - Build TypeScript to JavaScript
+- `npm start` - Start production server
 - `npm test` - Run tests (not implemented yet)
 
 ## API Endpoints
@@ -84,3 +86,16 @@ src/
 │   └── auth.ts          # Zod validation schemas
 └── server.ts            # Express app setup
 ```
+
+## Production Deployment
+
+### Render
+
+This project is configured for deployment on Render using the included `render.yaml` file.
+
+1. Push your code to GitHub
+2. Connect your GitHub repository to Render
+3. Set the `JWT_SECRET` environment variable in Render dashboard
+4. Deploy automatically
+
+The app will build and start automatically using the production scripts.
