@@ -3,6 +3,7 @@ services:
     name: auth-backend
     env: node
     plan: free
+    runtime: node
     buildCommand: npm install && npm run build
     startCommand: npm start
     envVars:
@@ -10,4 +11,11 @@ services:
         value: production
       - key: PORT
         value: 10000
+      - key: JWT_SECRET
+        generateValue: true
     healthCheckPath: /api/health
+    autoDeploy: true
+    disk:
+      name: auth-backend-disk
+      mountPath: /var/data
+      sizeGB: 1

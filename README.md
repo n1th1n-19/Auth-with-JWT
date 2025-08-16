@@ -23,8 +23,9 @@ A Node.js/Express backend API for JWT-based authentication with TypeScript.
 
 ## Prerequisites
 
-- Node.js (v14 or higher)
+- Node.js (v18 or higher)
 - npm or yarn
+- Docker (optional, for containerized deployment)
 
 ## Installation
 
@@ -126,3 +127,85 @@ This project is fully configured for deployment on Render with multiple deployme
 - ✅ Error handling and logging
 
 Your deployed API will be available at: `https://your-service-name.onrender.com`
+
+## Docker Deployment
+
+This application is fully containerized and ready for Docker deployment.
+
+### Building and Running with Docker
+
+1. **Build the Docker image:**
+```bash
+docker build -t auth-backend .
+```
+
+2. **Run the container:**
+```bash
+# Basic run (requires JWT_SECRET environment variable)
+docker run -p 4000:4000 -e JWT_SECRET=your-secret-key auth-backend
+
+# Run in detached mode with custom port
+docker run -d -p 8080:4000 -e JWT_SECRET=your-secret-key --name auth-app auth-backend
+```
+
+3. **Test the containerized application:**
+```bash
+# Health check
+curl http://localhost:4000/api/health
+
+# Login test
+curl -X POST http://localhost:4000/api/auth/login \
+  -H "Content-Type: application/json" \
+  -d '{"name":"test","password":"password123"}'
+```
+
+### Docker Configuration
+
+- **Base Image**: `node:20-alpine` (lightweight Linux distribution)
+- **Exposed Port**: `4000`
+- **Build Process**: Multi-stage with TypeScript compilation
+- **Production Optimized**: Dev dependencies removed after build
+
+### Container Management
+
+```bash
+# View running containers
+docker ps
+
+# View container logs
+docker logs auth-app
+
+# Stop container
+docker stop auth-app
+
+# Remove container
+docker rm auth-app
+
+# Remove image
+docker rmi auth-backend
+```
+
+### Docker Compose (Optional)
+
+Create a `docker-compose.yml` file for easier management:
+
+```yaml
+version: '3.8'
+services:
+  auth-backend:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      - JWT_SECRET=your-secret-key
+      - NODE_ENV=production
+    restart: unless-stopped
+```
+
+Run with: `docker-compose up -d`
+
+### Environment Variables for Docker
+
+- `JWT_SECRET` - Required for JWT token signing
+- `PORT` - Internal container port (default: 4000)
+- `NODE_ENV` - Set to "production" for production builds
