@@ -37,7 +37,7 @@ npm install
 2. Create a `.env` file in the backend directory:
 ```env
 JWT_SECRET=your-super-secret-jwt-key
-PORT=4000
+PORT=3000
 ```
 
 ## Scripts
@@ -58,6 +58,10 @@ PORT=4000
   - Body: `{ "name": "string", "password": "string" }`
   - Returns: `{ "token": "jwt-token", "user": { "id": "string", "name": "string" } }`
 
+- **GET** `/api/auth/me`
+  - Headers: `Authorization: Bearer <jwt-token>`
+  - Returns: `{ "user": { "id": "string", "name": "string" } }`
+
 ## Default Test User
 
 - **Username**: `test`
@@ -70,12 +74,12 @@ Start the development server:
 npm run dev
 ```
 
-The API will be available at `http://localhost:4000`
+The API will be available at `http://localhost:3000`
 
 ## Environment Variables
 
 - `JWT_SECRET` - Secret key for JWT token signing (required)
-- `PORT` - Server port (default: 4000)
+- `PORT` - Server port (default: 3000)
 
 ## Project Structure
 
@@ -142,27 +146,31 @@ docker build -t auth-backend .
 2. **Run the container:**
 ```bash
 # Basic run (requires JWT_SECRET environment variable)
-docker run -p 4000:4000 -e JWT_SECRET=your-secret-key auth-backend
+docker run -p 3000:3000 -e JWT_SECRET=your-secret-key auth-backend
 
 # Run in detached mode with custom port
-docker run -d -p 8080:4000 -e JWT_SECRET=your-secret-key --name auth-app auth-backend
+docker run -d -p 8080:3000 -e JWT_SECRET=your-secret-key --name auth-app auth-backend
 ```
 
 3. **Test the containerized application:**
 ```bash
 # Health check
-curl http://localhost:4000/api/health
+curl http://localhost:3000/api/health
 
 # Login test
-curl -X POST http://localhost:4000/api/auth/login \
+curl -X POST http://localhost:3000/api/auth/login \
   -H "Content-Type: application/json" \
   -d '{"name":"test","password":"password123"}'
+
+# Get user info (use token from login response)
+curl -X GET http://localhost:3000/api/auth/me \
+  -H "Authorization: Bearer YOUR_JWT_TOKEN"
 ```
 
 ### Docker Configuration
 
 - **Base Image**: `node:20-alpine` (lightweight Linux distribution)
-- **Exposed Port**: `4000`
+- **Exposed Port**: `3000`
 - **Build Process**: Multi-stage with TypeScript compilation
 - **Production Optimized**: Dev dependencies removed after build
 
@@ -195,7 +203,7 @@ services:
   auth-backend:
     build: .
     ports:
-      - "4000:4000"
+      - "3000:3000"
     environment:
       - JWT_SECRET=your-secret-key
       - NODE_ENV=production
@@ -207,5 +215,5 @@ Run with: `docker-compose up -d`
 ### Environment Variables for Docker
 
 - `JWT_SECRET` - Required for JWT token signing
-- `PORT` - Internal container port (default: 4000)
+- `PORT` - Internal container port (default: 3000)
 - `NODE_ENV` - Set to "production" for production builds
