@@ -7,17 +7,16 @@ dotenv.config();
 
 const app = express();
 
-const healthCheck = {
-  status: 200,
-  message: "OK",
-};
-
 app.use(cors());
 app.use(express.json());
 
 // Health check
-app.get("/api/health", (_req, res) => {
-  res.json(healthCheck);
+app.get('/api/health', (req, res) => {
+  res.json({ 
+    status: 'Good', 
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime()
+  });
 });
 
 // Auth endpoints
