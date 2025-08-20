@@ -1,7 +1,7 @@
 import express from "express";
 import cors from "cors";
 import * as dotenv from "dotenv";
-import authRoute from "./routes/auth.js";
+import authRoute from "./routes/routes.js";
 dotenv.config();
 const app = express();
 app.use(cors());
